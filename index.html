@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075b3d">
+<title>Ruhul Leather Fabrication</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="mark">RLF</div>
+  <div><h1>RUHUL LEATHER FABRICATION</h1><p>Digital Khata & Karigor Management</p></div>
+</header>
+<main>
+  <section id="auth" class="panel">
+    <h2>Welcome</h2>
+    <p class="muted">Sign in, or create the first owner account.</p>
+    <label>Email<input id="email" type="email" autocomplete="username" placeholder="name@example.com"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label>
+    <div class="actions">
+      <button id="signin">Sign in</button><button class="outline" id="signup">Create first owner</button>
+    </div>
+    <p class="hint">Employees and additional owner phones must first have an account, then redeem a code issued by the factory owner.</p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="panel topbar">
+      <div><h2 id="hello">Dashboard</h2><p id="roleline" class="muted"></p></div>
+      <button class="outline" id="logout">Sign out</button>
+    </div>
+
+    <section id="ownerArea" class="hidden">
+      <div class="panel">
+        <h3>Factory</h3>
+        <div class="row"><label>Factory name<input id="factoryName" placeholder="Ruhul Leather Fabrication"></label><button id="saveFactory">Save</button></div>
+      </div>
+      <div class="panel">
+        <h3>Add Karigor</h3>
+        <div class="grid">
+          <label>Name<input id="workerName" placeholder="Karigor name"></label>
+          <label>Phone<input id="workerPhone" placeholder="Mobile number"></label>
+          <label>Photo URL (optional)<input id="workerPhoto" placeholder="https://..."></label>
+        </div>
+        <button id="addWorker">Add Karigor</button>
+      </div>
+      <div class="panel">
+        <h3>Karigors & employee codes</h3>
+        <p class="muted">Create a one-time code for a worker. Share it privately. The worker redeems it after signing in on their phone.</p>
+        <div id="workers" class="stack"></div>
+      </div>
+      <div class="panel">
+        <h3>New production entry</h3>
+        <div class="grid">
+          <label>Karigor<select id="entryWorker"></select></label>
+          <label>Style Number<input id="style" placeholder="ST-101"></label>
+          <label>Rate / piece<input id="rate" type="number" min="0" step="0.01" value="0"></label>
+          <label>Total pieces<input id="pieces" type="number" min="0" step="1" value="0"></label>
+          <label>Work date<input id="workDate" type="date"></label>
+          <label>Work time<input id="workTime" type="time"></label>
+        </div>
+        <div class="total">Total amount: <strong id="total">₹0.00</strong></div>
+        <label>Remarks<input id="remarks" placeholder="Optional"></label>
+        <button id="addEntry">Save production entry</button>
+      </div>
+      <div class="panel">
+        <h3>Custom Khata columns</h3>
+        <div class="row"><input id="customField" placeholder="New column name"><button id="addField">Add field</button></div>
+        <div id="fields" class="chips"></div>
+      </div>
+      <div class="panel">
+        <h3>All production records</h3>
+        <div id="allEntries" class="stack"></div>
+      </div>
+      <div class="panel">
+        <h3>Connect another owner phone</h3>
+        <p class="muted">Generate a one-time invitation. Sign in with the second phone's own email account, then redeem the code there. The second phone receives owner access to this factory.</p>
+        <button id="ownerInvite">Generate owner invitation code</button>
+        <div id="ownerInviteResult" class="code"></div>
+      </div>
+    </section>
+
+    <section id="employeeArea" class="hidden">
+      <div class="panel">
+        <h3>Join your factory</h3>
+        <p class="muted">Enter the factory code and the one-time employee code given by the owner.</p>
+        <label>Factory code<input id="joinFactory" placeholder="Factory code"></label>
+        <label>Employee secret code<input id="joinCode" placeholder="Secret code"></label>
+        <button id="joinEmployee">Connect as Employee</button>\n        <hr>\n        <h3>Connect this phone as another Owner</h3>\n        <label>Factory code<input id="ownerFactoryCode" placeholder="Factory code"></label>\n        <label>One-time owner invitation<input id="ownerJoinCode" placeholder="Owner invitation code"></label>\n        <button id="joinOwner">Connect as Owner</button>
+      </div>
+      <div class="panel">
+        <h3>My Khata</h3>
+        <div id="myEntries" class="stack"></div>
+      </div>
+    </section>
+  </section>
+  <div id="message" role="status"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
